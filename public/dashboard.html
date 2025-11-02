@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: white;
+      text-align: center;
+      padding: 60px;
+    }
+    .dashboard-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+    button {
+      margin-top: 20px;
+      background: #00adb5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #007f88;
+    }
+    .role-badge {
+      background: #00adb5;
+      color: black;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <h1>Welcome to Your Dashboard</h1>
+    <p id="welcomeText">Loading...</p>
+    <p>Your Role: <span class="role-badge" id="role"></span></p>
+    <button id="adminBtn" style="display:none;">Access Admin Panel</button>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <script>
+    async function fetchDashboard() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      const res = await fetch('/api/dashboard', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        document.getElementById('welcomeText').textContent = data.message;
+        document.getElementById('role').textContent = data.message.includes('admin') ? 'Admin' : 'User';
+        if (data.message.includes('admin')) {
+          document.getElementById('adminBtn').style.display = 'inline-block';
+        }
+      } else {
+        localStorage.removeItem('token');
+        window.location.href = '/login.html';
+      }
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = '/login.html';
+    });
+
+    document.getElementById('adminBtn').addEventListener('click', async () => {
+      const token = localStorage.getItem('token');
+      const res = await fetch('/api/admin', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      const data = await res.json();
+      alert(data.message);
+    });
+
+    fetchDashboard();
+  </script>
+</body>
+</html>

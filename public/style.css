@@ -1,0 +1,23 @@
+/* public/style.css - simple clean styles */
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg,#74ABE2,#5563DE);
+  margin: 0;
+}
+.card {
+  background: white; padding: 28px; border-radius: 12px; width: 320px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.15); text-align: center;
+}
+.card h2 { margin-bottom: 18px; color: #333; }
+.card input {
+  width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 6px;
+  border: 1px solid #ddd; font-size: 14px;
+}
+.card button {
+  width: 100%; padding: 10px; border: none; border-radius: 6px;
+  background: #5563DE; color: white; font-weight: 600; cursor: pointer;
+}
+.card a { color: #5563DE; text-decoration: none; }
+.card p { margin-top: 12px; font-size: 14px; color: #555; }
